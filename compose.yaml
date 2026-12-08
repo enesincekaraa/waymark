@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgis/postgis:18-3.7
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: waymark
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${WAYMARK_DB_PASSWORD:?Set WAYMARK_DB_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
